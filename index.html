@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17191d">
+<title>A Letter for You — Clean Minimalist</title>
+<style>
+:root{
+  --ink:#252525; --muted:#777777; --paper:#ffffff; --paper2:#f7f7f7;
+  --night:#ffffff; --cream:#222222; --line:#e6e6e6; --accent:#555555;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--night)}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
+button{font:inherit}
+.screen{min-height:100vh;display:none}
+.screen.active{display:flex}
+#intro{
+  background:#ffffff;
+  color:var(--cream);align-items:center;justify-content:center;padding:34px 24px;
+  text-align:center;position:relative;overflow:hidden
+}
+#intro:before,#intro:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #0000000d;border-radius:50%;pointer-events:none}
+#intro:before{top:-170px;right:-100px}
+#intro:after{bottom:-200px;left:-120px;width:380px;height:380px}
+.intro-inner{width:min(100%,620px);position:relative;z-index:1}
+.kicker{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.24em;color:#777777}
+.intro-title{font-size:clamp(38px,8vw,66px);font-weight:400;line-height:1.12;margin:42px 0 18px;letter-spacing:-.035em}
+.intro-copy{font:15px/1.9 Arial,sans-serif;color:#777777;max-width:460px;margin:0 auto}
+.start{
+  margin-top:48px;border:1px solid #333333;background:transparent;color:#222222;
+  padding:14px 24px;border-radius:999px;font:600 10px Arial,sans-serif;letter-spacing:.18em;
+  cursor:pointer;transition:.25s
+}
+.start:hover{background:#222222;color:#ffffff}
+.intro-foot{margin-top:70px;color:#999999;font:11px Arial,sans-serif;letter-spacing:.12em}
+#reader{background:#f7f7f7;align-items:center;justify-content:center;padding:24px 18px}
+.reader-wrap{width:min(100%,720px);min-height:min(780px,calc(100vh - 48px));display:flex;flex-direction:column}
+.topline{display:flex;justify-content:space-between;align-items:center;font:600 10px Arial,sans-serif;letter-spacing:.16em;color:var(--muted);padding:8px 2px 18px}
+.progress{height:2px;background:#e9e9e9;width:100%;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+.paper{
+  flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,7vw,68px);
+  margin:clamp(24px,5vh,48px) 0;background:#ffffff;
+  border:1px solid #eeeeee;box-shadow:0 12px 40px #00000008;min-height:390px;
+  animation:appear .35s ease
+}
+@keyframes appear{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.chapter{font:600 10px Arial,sans-serif;letter-spacing:.2em;color:var(--muted);margin-bottom:26px}
+h1{font-size:clamp(29px,5vw,43px);line-height:1.18;font-weight:400;letter-spacing:-.025em;margin:0 0 24px}
+.message{font:clamp(15px,2.2vw,17px)/2 Arial,sans-serif;color:#333333;white-space:pre-line;margin:0}
+.controls{display:flex;justify-content:space-between;align-items:center;padding:0 0 8px;gap:14px}
+.navbtn{border:1px solid #d5d5d5;background:transparent;color:#333333;padding:12px 17px;border-radius:999px;
+  font:600 10px Arial,sans-serif;letter-spacing:.12em;cursor:pointer;min-width:112px;transition:.2s}
+.navbtn:hover:not(:disabled){background:#222222;color:#ffffff;border-color:#222222}
+.navbtn:disabled{opacity:.3;cursor:not-allowed}
+.dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.dot{width:5px;height:5px;border-radius:50%;background:#d8d8d8;border:0;padding:0;cursor:pointer}
+.dot.active{background:#444444;transform:scale(1.45)}
+.endnote{text-align:center;color:#999999;font:10px Arial,sans-serif;letter-spacing:.12em;margin:20px 0 0}
+@media(max-width:520px){
+ #reader{padding:16px 13px}
+ .reader-wrap{min-height:calc(100vh - 32px)}
+ .paper{padding:30px 23px;margin:28px 0;min-height:430px}
+ .controls{gap:8px}.navbtn{min-width:90px;padding:12px 10px;font-size:9px}
+ .dots{max-width:90px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="intro" class="screen active" aria-label="Pembuka">
+  <div class="intro-inner">
+    <div class="kicker">A LETTER FOR YOU</div>
+    <h1 class="intro-title">Hi, ada yang mau aku sampaikan ke kamu.</h1>
+    <p class="intro-copy">Mungkin ini tentang beberapa perasaan aku yang kadang jadi satu di diri aku.</p>
+    <button class="start" id="begin">TAP TO BEGIN&nbsp; →</button>
+    <div class="intro-foot">a little story from my heart</div>
+  </div>
+</section>
+
+<section id="reader" class="screen" aria-label="Pesan">
+  <main class="reader-wrap">
+    <div class="topline"><span>A LETTER FOR YOU</span><span id="count">01 / 14</span></div>
+    <div class="progress"><div class="progress-fill" id="progress"></div></div>
+    <article class="paper" id="paper" aria-live="polite">
+      <div class="chapter" id="chapter">CHAPTER 01</div>
+      <h1 id="heading">Sepurane yo.</h1>
+      <p class="message" id="message"></p>
+    </article>
+    <div class="controls">
+      <button class="navbtn" id="prev">← PREVIOUS</button>
+      <div class="dots" id="dots" aria-label="Pilih slide"></div>
+      <button class="navbtn" id="next">NEXT →</button>
+    </div>
+    <div class="endnote">BACA PERLAHAN, TIDAK PERLU TERBURU-BURU</div>
+  </main>
+</section>
+
+<script>
+const slides = [
+`Sepurane yo. Kali ini, aku anggap awakku dewe kalah. Lek kamu melihat semuanya dari sudut pandang aku yang seolah-olah hanya menyalahkan kamu, gapopo. Lek kamu bilang kamu takut punya hubungan sama aku mung bakal nambah beban tok, gur enek e ribut dan lain-lain, gapopo juga.`,
+`Tapi aku cuma pengin ngingetin, jangan cuma melihat semuanya dari sudut pandang itu. Ada beberapa hal dari aku yang mungkin juga perlu kamu lihat dan pahami. Lek kamu mikir aku orang yang selalu membutuhkan penjelasan panjang lebar, koyok e gak. Seng tak perlukan sebenarnya sederhana, dewe cah loro ngomong seng bener-bener, seng apik-apik, tanpa harus melibatkan emosi.`,
+`Delok juga seko sisi e aku seng uwes bola-bali ngalah seko awakmu. Lek kamu sadar, aku nglakoni kabeh iki yo mergo aku berharap kamu bisa lebih mengontrol emosi ketika berhadapan sama aku. Kadang kamu memotong omongan aku yang bahkan belum selesai tak jelasno. Padahal aku iki lananganmu, duduk musuhmu seng bisa kon omongi sak karepe dewe.`,
+`Tapi kabeh wes dadi koyok ngene. Aku mungkin terlalu sering mengingatkan dan meminta kamu untuk berubah, tapi bukan berarti aku ingin mengatur semuanya. Aku hanya berharap ada perubahan dari hal-hal yang selama ini membuat kita kesulitan memahami satu sama lain. Aku duduk musuhmu. Aku orang seng seharuse iso dadi tempat seng bisa kon anggap omah, tempat paling tepat kanggo pulang ketika kabeh masalah datang meng awakmu.`,
+`Aku gur njaluk tulung, bedakno mana orang seng iso ngrungokke awakmu apik-apik tanpa menghakimi, seng iso menehi tanggapan setelah benar-benar mendengarkan awakmu sek durung ngomong. Aku pengin kamu ngerti, aku juga ingin menjadi orang seperti itu buat kamu.`,
+`Sepurane yo, dek. Kali iki aku seng lungo, aku milih menjauh sek.`,
+`Lek dirasakke lan dipikir maneh, jujur aku agak kecewa. Beberapa kata dari kamu perlahan mulai masuk sedalam itu. Aku bahkan gak ngerti apa iki mulai mengubah rasa neng atiku opo piye. Tapi kadang, lek awan, wengi, opo pas aku lagi mikir kabeh seng wes terjadi, aku ngeroso sesakit lan seancur iku perasaanku.`,
+`Opo neh, iki bukan omongan seng sepele buat aku. Aku selama iki yo berusaha kanggo awakmu, bukan hanya memikirkan diriku sendiri. Tapi ketika kamu bilang gak sudi punya cowok dengan pemikiran seng bisa dibilang jelek atau gak apik, rasane piye yo. Aku ngerti mungkin tanggapanku waktu itu memang kurang baik, dan aku gak menutup mata soal iku. Tapi menurutku, balasan dari kamu rasane masuk terlalu dalam neng atiku. Aku gak sepenuhnya menyalahkan kamu, tapi menurutku seharus e kamu gak perlu ngomong koyok ngono.`,
+`Soale selama iki aku yo kadang berusaha mikir lan memahami awakmu seko sisiku sendiri, bahkan tanpa harus selalu ada cerita atau penjelasan dari kamu tentang apa yang sebenarnya sedang kamu alami. Aku berusaha memahami hal-hal yang mungkin gak semuanya bisa kamu ceritakan.`,
+`Aku gak meminta kamu untuk selalu memahami aku dengan sempurna. Aku cuma berharap kamu juga bisa melihat bahwa aku punya perasaan, punya batas, dan bisa terluka dari beberapa hal yang mungkin menurutmu hanya sekadar perkataan.`,
+`Maaf ya aku bilang kaya gini. Kalau kamu takut sama aku mungkin kamu ga perlu takut. Yang perlu di lakukan cuma memperbaiki diri masing masing agar ga terjadi lagi hal seperti sebelum sebelumnya di kemudian hari. Jangan juga cuma melihat bagian aku yang nyalahin kamu terus terusan, selama ini banyak juga bagian buruk dari kamu yang buat aku agak kecewa. Dan selama itu aku juga ikut berusaha agar ga aku masukan ke hati, berusaha membantu kamu agar lebih tenang dalam menghadapinya, tapi ga bisa di bohongin juga kalau itu ga menyakiti perasaan aku.`,
+`Mungkin kamu kecewa, dan aku juga kecewa. Tapi jujur, ini ga akan serumit itu jikalau kita membereskan nya, dan selama ini aku juga mau membereskan dan memperbaikinya denganmu kan. Kalau kamu ingat, dari awal aku ngejar kamu sampai berhasil dan semua itu memang diri aku yang ga pernah berubah, dan bahkan mau menerima apapun dari kamu. Tapi kalau seperti ini terus menerus ga akan bisa, jangan merasa terlalu berjarak pas menjalani hubungan dengan aku ya, hampir satu tahun aku mengejar kamu, memahami kamu, seharusnya kamu bisa mempertimbangkan jaraknya, dan semoga itu ga terlalu jauh.`,
+`Aku tahu kita sama sama kecewa, dan permintaan akupun hanya ingin menjalani hubungan yang baik dan saling percaya lagi tanpa ada hal seperti kemarin lagi. Dan saat aku cemburu dengan kamu, bukan berarti itu aku menganggap kamu wanita murahan yang suka berdekatan dengan cowo seburuk atau sebebas itu, itu salah besar kalau kamu anggap aku seperti itu.`,
+`Mungkin hanya ini saja yang bisa aku sampaikan sekarang, makasih sudah menerima pesan aku`
+];
+
+let current = 0;
+const intro = document.getElementById('intro');
+const reader = document.getElementById('reader');
+const heading = document.getElementById('heading');
+const message = document.getElementById('message');
+const chapter = document.getElementById('chapter');
+const count = document.getElementById('count');
+const progress = document.getElementById('progress');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const dots = document.getElementById('dots');
+const paper = document.getElementById('paper');
+
+function showSlide(index){
+  current = Math.max(0, Math.min(slides.length - 1, index));
+  chapter.textContent = `CHAPTER ${String(current+1).padStart(2,'0')}`;
+  count.textContent = `${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+  heading.textContent = current === 5 ? 'Kali iki aku seng lungo.' : current === 13 ? 'Mungkin hanya ini saja.' : (current === 0 ? 'Sepurane yo.' : `Untuk kamu, bagian ${current+1}.`);
+  message.textContent = slides[current];
+  progress.style.width = `${((current+1)/slides.length)*100}%`;
+  prev.disabled = current === 0;
+  next.textContent = current === slides.length-1 ? 'BACK TO START ↺' : 'NEXT →';
+  [...dots.children].forEach((dot,i)=>dot.classList.toggle('active',i===current));
+  paper.style.animation='none'; void paper.offsetWidth; paper.style.animation='';
+}
+slides.forEach((_,i)=>{
+  const dot=document.createElement('button');
+  dot.className='dot'; dot.type='button'; dot.setAttribute('aria-label',`Buka slide ${i+1}`);
+  dot.addEventListener('click',()=>showSlide(i)); dots.appendChild(dot);
+});
+document.getElementById('begin').addEventListener('click',()=>{
+  intro.classList.remove('active'); reader.classList.add('active'); showSlide(0);
+});
+prev.addEventListener('click',()=>showSlide(current-1));
+next.addEventListener('click',()=>{
+  if(current===slides.length-1){reader.classList.remove('active');intro.classList.add('active');}
+  else showSlide(current+1);
+});
+document.addEventListener('keydown',e=>{
+  if(!reader.classList.contains('active')) return;
+  if(e.key==='ArrowRight') showSlide(current+1);
+  if(e.key==='ArrowLeft') showSlide(current-1);
+});
+let touchStartX=0;
+paper.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
+paper.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].screenX-touchStartX;
+  if(Math.abs(dx)>65) showSlide(current+(dx<0?1:-1));
+},{passive:true});
+</script>
+</body>
+</html>
